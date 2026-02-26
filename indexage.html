@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Days to Live</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="project_container">
+    <h1 class="main_heading">Days Lived Calculator</h1>
+    <p class="prompt_para">Enter your Date of Birth</p>
+
+    <input type="date" class="date_input" id="dob_input">
+    <button class="fetch_result" onclick="calculateDate()">Calculate</button>
+
+    <div class="result-text" id="result"></div>
+</div>
+
+<script>
+function calculateDate() {
+    const dob = document.getElementById("dob_input").value;
+
+    if (!dob) {
+        document.getElementById("result").innerText = "Please select a date.";
+        return;
+    }
+
+    const dobObj = new Date(dob);
+    const today = new Date();
+
+    let age = today.getFullYear() - dobObj.getFullYear();
+    const monthDiff = today.getMonth() - dobObj.getMonth();
+
+    if (monthDiff < 0 || 
+       (monthDiff === 0 && today.getDate() < dobObj.getDate())) {
+        age--;
+    }
+
+    const dateDiff = today - dobObj;
+    const daysLived = Math.floor(dateDiff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("result").innerHTML ="DOB is" + dob + "<br>" +
+        "You are " + age + " years old.<br>" +
+        "You have lived " + daysLived + " days.";
+}
+</script>
+
+</body>
+</html>

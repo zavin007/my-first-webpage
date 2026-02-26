@@ -1,0 +1,27 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(-45deg, #322649, #6c5ce7, #00d2d3, #f3e4c0);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+.project_container {
+    background: rgba(158, 53, 53, 0.2);  /* light glass look */
+    padding: 40px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+
+    backdrop-filter: blur(10px);  /* glass effect */
+    box-shadow: 0 10px 30px rgba(230, 23, 23, 0.2);
+}
+#result {
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #6e1144;
+}
